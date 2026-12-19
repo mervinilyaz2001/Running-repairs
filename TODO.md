@@ -40,7 +40,7 @@ Everything below is set in `js/config.js` unless it says otherwise. Anything lef
 - [ ] Set `previewMode: false` and `conceptBanner: false`.
 - [ ] Remove the `<meta name="robots" content="noindex, nofollow">` line from `index.html`.
 - [ ] Domain (e.g. runningrepairs.ie): connect it to GitHub Pages and add a `CNAME` file.
-- [ ] Set `og:image` in `index.html` to the full https address of `assets/og-image.jpg` and add `og:url`.
+- [ ] If the site moves to its own domain, update `og:url` and `og:image` in `index.html` to the new address.
 - [ ] If a booking form endpoint is used (`formEndpoint`), add a short privacy note, since it then stores names and numbers.
 - [ ] Add the website link to his Google Business Profile.
 - [ ] Test every Book button, WhatsApp and text on a real phone.
