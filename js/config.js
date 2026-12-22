@@ -107,7 +107,7 @@ window.SITE = {
       id: "massage",
       name: "Sports & Injury Massage",
       tag: "Hands-on",
-      line: "Firm, focused work on calves, hamstrings, quads and backs, before a race, after one, or when something's niggling.",
+      line: "Firm, focused work on calves, hamstrings, quads and backs, before a race, after one, or when something's tight or sore.",
       duration: "",
       price: ""
     },

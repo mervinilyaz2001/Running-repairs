@@ -2,7 +2,7 @@
 
 Concept website for **Running Repairs**: acupuncture and sports and injury massage with Steve Coughlan at 6 Summerfield Close, Blanchardstown, Dublin 15. The business has a Google profile (5.0, one review) but no website.
 
-**Idea:** a floodlit running track at night. In the hero a runner comes in limping on a sore knee under a floodlight, eases into a careful jog and builds back to a smooth, steady stride, while a scan line runs down the picture. Once he's running well, the common runner niggles (knee, shin, Achilles, hamstring, lower back) light up in turn. The rest of the page carries the theme: race bibs with safety pins, a repair ticket, kinesio-tape strips, track lanes and a finish line. Booking takes about thirty seconds and arrives with Steve as a WhatsApp or text message.
+**Idea:** a floodlit running track at night. In the hero a runner comes in limping on a sore knee under a floodlight, eases into a careful jog and builds back to a smooth, steady stride, while a scan line runs down the picture. Once he's running well, the common runner problem areas (knee, shin, Achilles, hamstring, lower back) light up in turn. The rest of the page carries the theme: race bibs with safety pins, a repair ticket, kinesio-tape strips, track lanes and a finish line. Booking takes about thirty seconds and arrives with Steve as a WhatsApp or text message.
 
 The research behind it, with sources, is in [`docs/research.md`](docs/research.md). Questions for Steve and the launch checklist are in [`TODO.md`](TODO.md).
 
@@ -26,13 +26,13 @@ node tools/build-preview.js
 
 ## Page, top to bottom
 
-1. **Hero:** "Keep running. Leave the repairs to Steve." An animated runner on a floodlit track: he starts out limping with the knee lit, works up from a careful jog to good running form over about thirteen seconds, then the five common niggles are highlighted in turn. A race bib reads "Sore, stiff or injured? Text Steve" with his number. Google rating and Acupuncture Council of Ireland membership underneath.
+1. **Hero:** "Keep running. Leave the repairs to Steve." An animated runner on a floodlit track: he starts out limping with the knee lit, works up from a careful jog to good running form over about thirteen seconds, then the five common problem areas are highlighted in turn. A race bib reads "Sore, stiff or injured? Text Steve" with his number. Google rating and Acupuncture Council of Ireland membership underneath.
 2. **Marquee** of treatments on a tilted orange band, like a finish banner.
 3. **Sound familiar?** Seven tick-boxes ("My knee aches on the stairs after a long run"…). Each one ticked is written onto a repair ticket, which gets a "Ready to book" stamp and books with those notes already filled in.
 4. **Treatments:** Acupuncture, Sports & Injury Massage, Electro-Acupuncture and Ear Acupuncture, from his directory listings. Prices and durations appear automatically once they're added to the config.
 5. **Where does it hurt?** A body map of a runner with nine areas, from neck and shoulders down to heel and arch. Each shows what it often is, why runners get it, how Steve can help, what's worth trying first, and when to see a GP instead. "Book about this" carries the area into the booking.
 6. **Your first visit:** six steps on race bibs, from first text to back on the road.
-7. **Race planner:** pick a race date and distance (5k, 10k, half, marathon) and get a rough plan: when to get a niggle seen, last deep massage, light flush-out, race day and a recovery session.
+7. **Race planner:** pick a race date and distance (5k, 10k, half, marathon) and get a rough plan: when to get anything sore looked at, last deep massage, light flush-out, race day and a recovery session.
 8. **About Steve**, with his memberships and his Google review, word for word.
 9. **Google rating** with Leave a review and Read reviews.
 10. **FAQ:** does it hurt, single-use needles, what to wear, GP referral, massage or acupuncture, how many sessions, can I keep running, health insurance.

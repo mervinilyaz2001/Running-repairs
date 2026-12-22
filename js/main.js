@@ -485,7 +485,7 @@
     { say: "I'm stiff for days after a race or a hard session", note: "Stiff for days after races and hard sessions" },
     { say: "Knots in my back or neck from the desk or the car", note: "Back and neck knots from desk / driving" },
     { say: "An old injury that keeps coming back", note: "Old injury that keeps coming back" },
-    { say: "I'm training for a race and something's niggling", note: "Training for a race, niggle starting" },
+    { say: "I'm training for a race and something's starting to hurt", note: "Training for a race, something starting to hurt" },
     { say: "I find it hard to switch off", note: "Hard to switch off and wind down" }
   ];
   var picked = [];
@@ -706,7 +706,9 @@
     if (!input || !plan) return;
     var t0 = today0();
     input.min = ymd(t0);
-    input.value = ymd(addDays(t0, 56));
+    // Default race: the first Sunday at least eight weeks away
+    var first = addDays(t0, 56);
+    input.value = ymd(addDays(first, (7 - first.getDay()) % 7));
 
     function row(d, small, title, text, cls) {
       return '<li class="' + (cls || "") + '"><span class="plan-date"><small>' + esc(small) + "</small><b>" + esc(d) + "</b></span>" +
@@ -728,8 +730,8 @@
         n === 1 ? "Race day is <b>tomorrow</b>" : "<b>" + n + "</b> days to race day";
 
       var rows = [];
-      if (n > 42) rows.push(row("now", "From", "Get any niggles seen to", "Six weeks or more out is the time to sort a sore knee or tight calf, ideally before " + dm(addDays(rd, -42)) + ".", "is-key"));
-      else if (n > D.deep) rows.push(row("week", "This", "Book in now", "Under six weeks to go, so don't sit on a niggle. Get it looked at this week.", "is-key"));
+      if (n > 42) rows.push(row("now", "From", "Get anything sore looked at", "Six weeks or more out is the time to sort a sore knee or tight calf, ideally before " + dm(addDays(rd, -42)) + ".", "is-key"));
+      else if (n > D.deep) rows.push(row("week", "This", "Book in now", "Under six weeks to go, so if something's sore, get it looked at this week.", "is-key"));
 
       var deep = addDays(rd, -D.deep), light = addDays(rd, -D.light), rec = addDays(rd, D.rec);
       var deepPast = daysBetween(t, deep) < 0, lightPast = daysBetween(t, light) < 0;

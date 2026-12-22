@@ -1023,7 +1023,7 @@ body.sheet-open .float { opacity: 0; pointer-events: none; }
     <div class="hero-copy">
       <p class="pill"><svg class="i"><use href="#i-pin"/></svg><span><span data-site="area">Blanchardstown</span>, <span data-site="district">Dublin 15</span> · Acupuncture &amp; sports massage</span></p>
       <h1 id="heroTitle">Keep running. <em>Leave the repairs to Steve.</em></h1>
-      <p class="lede">Acupuncture and sports massage for runners, people who play sport and anyone carrying a niggle, from <span data-site="practitioner">Steve Coughlan</span>'s clinic in Blanchardstown.</p>
+      <p class="lede">Acupuncture and sports massage for runners, people who play sport and anyone carrying an injury, from <span data-site="practitioner">Steve Coughlan</span>'s clinic in Blanchardstown.</p>
       <div class="btns">
         <button class="btn btn-primary btn-lg" type="button" data-book>Book a session <svg class="i"><use href="#i-arrow"/></svg></button>
         <a class="btn btn-ghost btn-lg" href="#where">Where does it hurt? <svg class="i"><use href="#i-down"/></svg></a>
@@ -1095,7 +1095,7 @@ body.sheet-open .float { opacity: 0; pointer-events: none; }
     <div>
       <p class="eyebrow">Tick any that sound like you</p>
       <h2 class="title" id="famTitle" data-reveal>Sound <em>familiar?</em></h2>
-      <p class="intro" data-reveal>Most people put up with a niggle for months before they get it looked at. Tick what's going on and it goes on your repair ticket, so you don't have to explain it twice.</p>
+      <p class="intro" data-reveal>Most people put up with a sore knee or a stiff back for months before they get it looked at. Tick what's going on and it goes on your repair ticket, so you don't have to explain it twice.</p>
       <div class="ticks" id="ticks" role="group" aria-label="What's going on"></div>
     </div>
     <aside class="ticket" id="ticket" aria-live="polite" data-reveal="up">
@@ -1143,7 +1143,7 @@ body.sheet-open .float { opacity: 0; pointer-events: none; }
   <div class="wrap">
     <div class="section-head center">
       <p class="eyebrow">Where does it hurt?</p>
-      <h2 class="title" id="whereTitle" data-reveal>Point to the niggle. <em>Here's what it usually is.</em></h2>
+      <h2 class="title" id="whereTitle" data-reveal>Point to the sore spot. <em>Here's what it usually is.</em></h2>
       <p class="intro" data-reveal>Tap a spot on the runner, or pick from the list. It's general information to help you describe it when you book, not a diagnosis.</p>
     </div>
     <div class="map-grid">
@@ -1212,7 +1212,7 @@ body.sheet-open .float { opacity: 0; pointer-events: none; }
     <div class="race-copy">
       <p class="eyebrow">Race coming up?</p>
       <h2 class="title" id="raceTitle" data-reveal>Plan your treatment <em>around race day</em></h2>
-      <p class="intro" data-reveal>Put in your race and get a rough plan: when to get a niggle seen to, your last deep massage before the start, and when to book a recovery session after.</p>
+      <p class="intro" data-reveal>Put in your race and get a rough plan: when to get anything sore looked at, your last deep massage before the start, and when to book a recovery session after.</p>
       <div class="race-form" data-reveal>
         <label class="field">
           <span>Race date</span>
@@ -1558,7 +1558,7 @@ window.SITE = {
       id: "massage",
       name: "Sports & Injury Massage",
       tag: "Hands-on",
-      line: "Firm, focused work on calves, hamstrings, quads and backs, before a race, after one, or when something's niggling.",
+      line: "Firm, focused work on calves, hamstrings, quads and backs, before a race, after one, or when something's tight or sore.",
       duration: "",
       price: ""
     },
@@ -2081,7 +2081,7 @@ window.SITE = {
     { say: "I'm stiff for days after a race or a hard session", note: "Stiff for days after races and hard sessions" },
     { say: "Knots in my back or neck from the desk or the car", note: "Back and neck knots from desk / driving" },
     { say: "An old injury that keeps coming back", note: "Old injury that keeps coming back" },
-    { say: "I'm training for a race and something's niggling", note: "Training for a race, niggle starting" },
+    { say: "I'm training for a race and something's starting to hurt", note: "Training for a race, something starting to hurt" },
     { say: "I find it hard to switch off", note: "Hard to switch off and wind down" }
   ];
   var picked = [];
@@ -2302,7 +2302,9 @@ window.SITE = {
     if (!input || !plan) return;
     var t0 = today0();
     input.min = ymd(t0);
-    input.value = ymd(addDays(t0, 56));
+    // Default race: the first Sunday at least eight weeks away
+    var first = addDays(t0, 56);
+    input.value = ymd(addDays(first, (7 - first.getDay()) % 7));
 
     function row(d, small, title, text, cls) {
       return '<li class="' + (cls || "") + '"><span class="plan-date"><small>' + esc(small) + "</small><b>" + esc(d) + "</b></span>" +
@@ -2324,8 +2326,8 @@ window.SITE = {
         n === 1 ? "Race day is <b>tomorrow</b>" : "<b>" + n + "</b> days to race day";
 
       var rows = [];
-      if (n > 42) rows.push(row("now", "From", "Get any niggles seen to", "Six weeks or more out is the time to sort a sore knee or tight calf, ideally before " + dm(addDays(rd, -42)) + ".", "is-key"));
-      else if (n > D.deep) rows.push(row("week", "This", "Book in now", "Under six weeks to go, so don't sit on a niggle. Get it looked at this week.", "is-key"));
+      if (n > 42) rows.push(row("now", "From", "Get anything sore looked at", "Six weeks or more out is the time to sort a sore knee or tight calf, ideally before " + dm(addDays(rd, -42)) + ".", "is-key"));
+      else if (n > D.deep) rows.push(row("week", "This", "Book in now", "Under six weeks to go, so if something's sore, get it looked at this week.", "is-key"));
 
       var deep = addDays(rd, -D.deep), light = addDays(rd, -D.light), rec = addDays(rd, D.rec);
       var deepPast = daysBetween(t, deep) < 0, lightPast = daysBetween(t, light) < 0;
