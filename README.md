@@ -26,7 +26,7 @@ node tools/build-preview.js
 
 ## Page, top to bottom
 
-1. **Hero:** "Keep running. Leave the repairs to Steve." An animated runner on a floodlit track: he starts out limping with the knee lit, works up from a careful jog to good running form over about thirteen seconds, then the five common niggles are highlighted in turn. A race bib reads "Niggle that won't shift? Text Steve" with his number. Google rating and Acupuncture Council of Ireland membership underneath.
+1. **Hero:** "Keep running. Leave the repairs to Steve." An animated runner on a floodlit track: he starts out limping with the knee lit, works up from a careful jog to good running form over about thirteen seconds, then the five common niggles are highlighted in turn. A race bib reads "Sore, stiff or injured? Text Steve" with his number. Google rating and Acupuncture Council of Ireland membership underneath.
 2. **Marquee** of treatments on a tilted orange band, like a finish banner.
 3. **Sound familiar?** Seven tick-boxes ("My knee aches on the stairs after a long run"…). Each one ticked is written onto a repair ticket, which gets a "Ready to book" stamp and books with those notes already filled in.
 4. **Treatments:** Acupuncture, Sports & Injury Massage, Electro-Acupuncture and Ear Acupuncture, from his directory listings. Prices and durations appear automatically once they're added to the config.
