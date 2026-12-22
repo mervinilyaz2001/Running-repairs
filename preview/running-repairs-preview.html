@@ -1038,7 +1038,7 @@ body.sheet-open .float { opacity: 0; pointer-events: none; }
     <div class="hero-visual">
       <div class="scan" id="scan">
         <div class="scan-grid" aria-hidden="true"></div>
-        <svg class="runner-svg" id="heroRunner" viewBox="0 0 600 540" role="img" aria-label="A runner on a floodlit track, with the knee, shin, Achilles, hamstring and lower back highlighted in turn">
+        <svg class="runner-svg" id="heroRunner" viewBox="0 0 600 540" role="img" aria-label="A runner on a floodlit track who starts out limping on a sore knee, eases into a careful jog and builds back to a smooth, steady stride. The knee, shin, Achilles, hamstring and lower back are then highlighted in turn">
           <defs>
             <radialGradient id="flood" cx="78%" cy="8%" r="70%"><stop offset="0" stop-color="#FFE7C2" stop-opacity=".42"/><stop offset=".45" stop-color="#FFB27A" stop-opacity=".08"/><stop offset="1" stop-color="#FFB27A" stop-opacity="0"/></radialGradient>
             <linearGradient id="trackG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C9432A"/><stop offset="1" stop-color="#8E2C1C"/></linearGradient>
@@ -1790,46 +1790,148 @@ window.SITE = {
   if (mq) mq.innerHTML += mq.innerHTML;
 
   /* ------------------------------------------------------------------------
-     6. The runner: a stick-figure gait cycle used by the hero (animated)
-        and the body map (one still pose). Angles are measured from
-        straight down; positive means forward (to the right).
+     6. The runner: a stick figure driven by real gait curves. The hero plays
+        a short story (limping on a sore knee, a careful jog, then a smooth,
+        steady stride); the body map uses one still pose. Angles are measured
+        from straight down; positive means forward (to the right).
      ------------------------------------------------------------------------ */
+  var D2R = Math.PI / 180;
   function dir(a) { return [Math.sin(a), Math.cos(a)]; }
   function frontOf(a) { return [Math.cos(a), -Math.sin(a)]; }
   function backOf(a) { return [-Math.cos(a), Math.sin(a)]; }
   function along(p, d, l) { return [p[0] + d[0] * l, p[1] + d[1] * l]; }
+  function lerp(a, b, w) { return a + (b - a) * w; }
+  function smooth(x) { return x * x * (3 - 2 * x); }
+  function bump(e, a, b) { return e > a && e < b ? Math.pow(Math.sin((e - a) / (b - a) * Math.PI), 2) : 0; }
 
-  function computePose(t, o) {
-    var s = o.scale, lean = 0.16;
-    function leg(ph) {
-      var th = 0.30 + 0.80 * Math.sin(ph);
-      var k = 0.35 + 1.5 * Math.pow(Math.max(0, Math.sin(ph + 2.36)), 1.3);
-      var sh = th - k;
-      var K = along([0, 0], dir(th), 104 * s);
-      var A = along(K, dir(sh), 100 * s);
-      var f = [Math.cos(sh), -Math.sin(sh)];
-      return { th: th, sh: sh, K: K, A: A, f: f, T: along(A, f, 30 * s), B: along(A, f, -8 * s) };
+  // A smooth looping curve through [phase, degrees] keys (phase 0 to 1)
+  function curve(keys) {
+    var n = keys.length;
+    function K(k) { var m = ((k % n) + n) % n; return [keys[m][0] + Math.floor(k / n), keys[m][1]]; }
+    return function (e) {
+      e -= Math.floor(e);
+      var i = -1;
+      while (i + 1 < n && keys[i + 1][0] <= e) i++;
+      var a = K(i - 1), b = K(i), c = K(i + 1), d = K(i + 2);
+      var h = c[0] - b[0], s = (e - b[0]) / h, s2 = s * s, s3 = s2 * s;
+      var m1 = (c[1] - a[1]) / (c[0] - a[0]) * h, m2 = (d[1] - b[1]) / (d[0] - b[0]) * h;
+      return (2 * s3 - 3 * s2 + 1) * b[1] + (s3 - 2 * s2 + s) * m1 + (3 * s2 - 2 * s3) * c[1] + (s3 - s2) * m2;
+    };
+  }
+
+  // One leg's cycle: 0 = foot lands, 0.5 = toe-off, then the swing back to 1.
+  // th = thigh from vertical, kn = knee bend, an = ankle (+ = toes pointing down)
+  var WALK = {
+    th: curve([[0, 24], [0.13, 18], [0.27, 6], [0.43, -9], [0.5, -7], [0.62, 6], [0.75, 20], [0.88, 27]]),
+    kn: curve([[0, 4], [0.1, 16], [0.22, 11], [0.34, 6], [0.43, 14], [0.5, 36], [0.64, 60], [0.8, 34], [0.94, 5]]),
+    an: curve([[0, 0], [0.1, 0], [0.27, -8], [0.43, -12], [0.5, 12], [0.6, 4], [0.7, -4], [0.85, 0]])
+  };
+  var RUN = {
+    th: curve([[0, 24], [0.22, 16], [0.5, -19], [0.56, -19], [0.64, -8], [0.72, 8], [0.8, 23], [0.88, 32], [0.95, 29]]),
+    kn: curve([[0, 15], [0.22, 38], [0.5, 18], [0.6, 62], [0.7, 90], [0.8, 70], [0.9, 30], [0.97, 16]]),
+    an: curve([[0, 2], [0.22, -22], [0.5, 15], [0.6, 12], [0.7, 5], [0.8, 0], [0.9, -2]])
+  };
+  var TH_MID = 7;
+
+  // Gaits. run: walk (0) to run (1) curves; hz: strides a second; S: share of
+  // the stride a foot is down; limp: how much the near knee is guarded.
+  var GAIT = {
+    limp: { run: 0, hz: 0.68, S: 0.60, amp: 0.78, knee: 0.95, limp: 1, lean: 0.10, neck: 0.34, armC: 0.06, armK: 0.55, elbow: 0.30, elbowK: 0.15 },
+    shuffle: { run: 1, hz: 1.2, S: 0.45, amp: 0.6, knee: 0.74, limp: 0.55, lean: 0.05, neck: 0.22, armC: -0.06, armK: 0.5, elbow: 1.05, elbowK: 0.2 },
+    jog: { run: 1, hz: 1.30, S: 0.42, amp: 0.82, knee: 0.86, limp: 0.12, lean: 0.09, neck: 0.13, armC: -0.10, armK: 0.8, elbow: 1.35, elbowK: 0.25 },
+    run: { run: 1, hz: 1.42, S: 0.38, amp: 1, knee: 1, limp: 0, lean: 0.12, neck: 0.14, armC: -0.14, armK: 0.95, elbow: 1.45, elbowK: 0.3 }
+  };
+  // The hero's story, in seconds: hobbling, then a careful jog, then building
+  // to good form, which it keeps from the last mark on
+  var STORY = [[0, "limp"], [3.8, "limp"], [5.4, "shuffle"], [8.0, "shuffle"], [10.4, "jog"], [12.6, "run"]];
+  function gaitAt(t) {
+    var i = 0;
+    while (i < STORY.length - 1 && STORY[i + 1][0] <= t) i++;
+    if (i === STORY.length - 1) return GAIT[STORY[i][1]];
+    var a = STORY[i], b = STORY[i + 1], w = smooth((t - a[0]) / (b[0] - a[0]));
+    var A = GAIT[a[1]], B = GAIT[b[1]], G = {};
+    for (var k in A) G[k] = lerp(A[k], B[k], w);
+    return G;
+  }
+
+  function legAngles(e, G, injured) {
+    var w = G.run, L = injured ? G.limp : 0;
+    var th = lerp(WALK.th(e), RUN.th(e), w), kn = lerp(WALK.kn(e), RUN.kn(e), w), an = lerp(WALK.an(e), RUN.an(e), w);
+    th = TH_MID + (th - TH_MID) * G.amp * (1 - 0.15 * L);
+    kn *= G.knee * (1 - 0.45 * L);
+    // A sore knee: a soft push-off, then the hip lifts the stiff leg through
+    var push = bump(e, 0.32, 0.68), sw = bump(e, 0.45, 1);
+    an -= L * (16 * push + 12 * sw); th += L * 11 * sw;
+    if (!injured) kn += G.limp * 12 * bump(e, 0, 0.4); // and drops onto the good leg
+    return [th * D2R, kn * D2R, an * D2R];
+  }
+  function legGeo(a, s) {
+    var th = a[0], sh = a[0] - a[1], fa = sh - a[2];
+    var K = along([0, 0], dir(th), 104 * s), A = along(K, dir(sh), 100 * s);
+    var f = [Math.cos(fa), -Math.sin(fa)];
+    return { th: th, sh: sh, K: K, A: A, f: f, T: along(A, f, 30 * s), B: along(A, f, -8 * s) };
+  }
+  function low(l) { return Math.max(l.T[1], l.B[1]); }
+  // Bend the knee so the leg's lowest point sits at height y (the toe stays put)
+  function shorten(l, y, s) {
+    var P = l.T[1] > l.B[1] ? l.T : l.B;
+    var ax = l.A[0], ay = l.A[1] - (P[1] - y), a = 104 * s, b = 100 * s;
+    var d = Math.min(Math.sqrt(ax * ax + ay * ay), 203.9 * s);
+    var kn = Math.PI - Math.acos((a * a + b * b - d * d) / (2 * a * b));
+    var th = Math.atan2(ax, ay) + Math.acos(Math.max(-1, Math.min(1, (a * a + d * d - b * b) / (2 * a * d))));
+    l.th = th; l.sh = th - kn;
+    l.K = along([0, 0], dir(th), a); l.A = along(l.K, dir(l.sh), b);
+    l.T = along(l.A, l.f, 30 * s); l.B = along(l.A, l.f, -8 * s);
+  }
+
+  function poseAt(p, G, o) {
+    var s = o.scale, Sn = G.S - 0.1 * G.limp, Sf = G.S + 0.08 * G.limp, phi = 0.5 - 0.1 * G.limp;
+    var qn = p - Math.floor(p), qf = p - phi; qf -= Math.floor(qf);
+    function legAt(q, S, inj) {
+      return legGeo(legAngles(q < S ? 0.5 * q / S : 0.5 + 0.5 * (q - S) / (1 - S), G, inj), s);
     }
-    var n = leg(t), fl = leg(t + Math.PI);
-    var low = Math.max(n.T[1], n.B[1], fl.T[1], fl.B[1]);
-    var lift = 7 * s * Math.max(0, -Math.cos(2 * t));
-    var hy = o.ground - low - lift;
-    var hx = o.hx;
-    function sh(p) { return [p[0] + hx, p[1] + hy]; }
-    ["K", "A", "T", "B"].forEach(function (k) { n[k] = sh(n[k]); fl[k] = sh(fl[k]); });
-    var H = [hx, hy];
-    var u = [Math.sin(lean), -Math.cos(lean)];
-    var Sh = along(H, u, 118 * s);
-    var C = along(Sh, [Math.sin(lean + 0.12), -Math.cos(lean + 0.12)], 50 * s);
-    function arm(ua) {
-      var E = along(along(Sh, u, -8 * s), dir(ua), 66 * s);
-      return { E: E, W: along(E, dir(ua + 1.6), 56 * s), root: along(Sh, u, -8 * s) };
+    var n = legAt(qn, Sn, true), fl = legAt(qf, Sf, false);
+    var inN = qn < Sn, inF = qf < Sf, reach, support = inN ? "near" : inF ? "far" : null;
+    if (inN && inF) {
+      // Both feet down: the weight passes to the leading foot
+      var lead = qn < qf, ql = lead ? qn : qf, qt = lead ? qf : qn, St = lead ? Sf : Sn;
+      var w = Math.min(1, 1.6 * ql / Math.max(1e-6, ql + St - qt));
+      reach = lerp(low(lead ? fl : n), low(lead ? n : fl), smooth(w));
+      support = (w > 0.5) === lead ? "near" : "far";
+    } else if (inN) reach = low(n);
+    else if (inF) reach = low(fl);
+    else {
+      // In the air: carry the hip from toe-off to the next landing, with a small hop
+      var dn = qn - Sn, df = qf - Sf, aN = dn < df;
+      var da = aN ? dn : df, qb = aN ? qf : qn, gap = da + 1 - qb, f = da / gap, T = gap / G.hz;
+      var h0 = low(aN ? legAt(Sn, Sn, true) : legAt(Sf, Sf, false));
+      var h1 = low(aN ? legAt(0, Sf, false) : legAt(0, Sn, true));
+      reach = lerp(h0, h1, f) + 2200 * s * T * T / 8 * 4 * f * (1 - f);
+    }
+    // A leg that would dig into the track bends at the knee instead
+    [n, fl].forEach(function (l) { if (low(l) > reach + 0.01) shorten(l, reach, s); });
+    // A planted foot left short of the track rises onto its toes
+    [[n, inN, qn / Sn], [fl, inF, qf / Sf]].forEach(function (c) {
+      var l = c[0];
+      if (!c[1] || c[2] < 0.3 || low(l) >= reach - 0.01) return;
+      var fa = Math.asin(Math.max(-1, Math.min(1, (l.A[1] - reach) / (30 * s))));
+      if (fa < -Math.asin(l.f[1])) { l.f = [Math.cos(fa), -Math.sin(fa)]; l.T = along(l.A, l.f, 30 * s); l.B = along(l.A, l.f, -8 * s); }
+    });
+    var hx = o.hx, hy = o.ground - reach;
+    [n, fl].forEach(function (l) { ["K", "A", "T", "B"].forEach(function (k) { l[k] = [l[k][0] + hx, l[k][1] + hy]; }); });
+    // Loading the sore knee: a wince, the body folding forward a little
+    var load = inN ? Math.sin(Math.PI * qn / Sn) : 0;
+    var lean = G.lean + 0.1 * G.limp * load, neck = G.neck + 0.12 * G.limp * load;
+    var H = [hx, hy], u = [Math.sin(lean), -Math.cos(lean)];
+    var Sh = along(H, u, 118 * s), C = along(Sh, [Math.sin(neck), -Math.cos(neck)], 50 * s);
+    function arm(thLeg) { // each arm swings against its own side's leg
+      var dev = -(thLeg - TH_MID * D2R) * G.armK, ua = G.armC + dev;
+      var root = along(Sh, u, -8 * s), E = along(root, dir(ua), 66 * s);
+      return { root: root, E: E, W: along(E, dir(ua + G.elbow + G.elbowK * dev), 56 * s) };
     }
     return {
       H: H, S: Sh, C: C, u: u, back: [-Math.cos(lean), -Math.sin(lean)], s: s,
-      near: n, far: fl,
-      nearArm: arm(0.15 - 0.85 * Math.sin(t)),
-      farArm: arm(0.15 + 0.85 * Math.sin(t))
+      near: n, far: fl, nearArm: arm(n.th), farArm: arm(fl.th), support: support
     };
   }
 
@@ -1893,7 +1995,8 @@ window.SITE = {
     shorts: "#2B59C3", shortsFar: "#1D3A80", shoe: "#F0532C", shoeFar: "#8E3420"
   };
 
-  /* ---- 6a. Hero: running on the spot under the floodlight ---- */
+  /* ---- 6a. Hero: limps in on a sore knee, eases into a careful jog, then
+          builds to a smooth, steady stride and keeps it ---- */
   (function hero() {
     var body = $("#runnerBody"), spotsG = $("#runnerSpots"), ticksG = $("#trackTicks"), scan = $("#scan");
     if (!body || !spotsG) return;
@@ -1910,7 +2013,9 @@ window.SITE = {
     }
 
     var cfg = { scale: 1, hx: 282, ground: 463 };
-    var phase = 1.0, tickX = 0, active = 0, chipClock = 0, last = 0, running = false;
+    var inForm = STORY[STORY.length - 1][0]; // good form from here on
+    var clock = 0, phase = 0.1, speed = 0, tickX = 0, prev = null;
+    var active = 0, chipClock = 0, last = 0, raf = 0;
 
     function setActive(i) {
       active = i;
@@ -1919,29 +2024,41 @@ window.SITE = {
         if (chips[id]) chips[id].classList.toggle("is-on", j === i);
       });
     }
-    function render() {
-      var P = computePose(phase, cfg);
+    function render(P) {
       drawRunner(R, P);
       order.forEach(function (id) { placeSpot(spots[id], spotAt(P, id)); });
       if (ticksG) ticksG.setAttribute("transform", "translate(" + (-tickX).toFixed(1) + " 0)");
     }
     function frame(ts) {
-      if (!running) return;
       var dt = last ? Math.min(0.05, (ts - last) / 1000) : 0;
       last = ts;
-      phase += dt * 5.4;
-      tickX = (tickX + dt * 400) % 120;
-      chipClock += dt;
-      if (chipClock > 2.4) { chipClock = 0; setActive((active + 1) % order.length); }
-      render();
-      requestAnimationFrame(frame);
+      clock += dt;
+      var G = gaitAt(clock);
+      phase += dt * G.hz;
+      var P = poseAt(phase, G, cfg), leg = P.support;
+      // The track moves with whichever foot carries the weight, so feet don't skid
+      if (leg && prev && dt) {
+        var L = P[leg], pt = L.T[1] > L.B[1] ? "T" : "B";
+        var v = Math.max(0, (prev[leg][pt][0] - L[pt][0]) / dt);
+        speed += (v - speed) * Math.min(1, dt / 0.08);
+      }
+      prev = P;
+      tickX = (tickX + speed * dt) % 120;
+      // The sore knee stays lit until the stride is back, then the areas take turns
+      if (clock >= inForm) {
+        chipClock += dt;
+        if (chipClock > 2.4) { chipClock = 0; setActive((active + 1) % order.length); }
+      }
+      render(P);
+      raf = requestAnimationFrame(frame);
     }
-    function start() { if (!running && !reduceMotion) { running = true; last = 0; requestAnimationFrame(frame); } }
-    function stop() { running = false; }
+    // One loop at most: a quick tab switch must not leave a second one running
+    function start() { if (!raf && !reduceMotion) { last = 0; raf = requestAnimationFrame(frame); } }
+    function stop() { if (raf) cancelAnimationFrame(raf); raf = 0; }
 
     setActive(0);
-    render();
-    if (reduceMotion) return;
+    if (reduceMotion) { render(poseAt(0.93, GAIT.run, cfg)); return; }
+    render(poseAt(phase, gaitAt(0), cfg));
 
     var visible = true;
     if ("IntersectionObserver" in window && scan) {
@@ -2110,7 +2227,7 @@ window.SITE = {
   (function bodyMap() {
     var body = $("#mapBody"), spotsG = $("#mapSpots"), list = $("#zoneList"), report = $("#report");
     if (!body || !list || !report) return;
-    var P = computePose(0.6, { scale: 1.12, hx: 280, ground: 492 });
+    var P = poseAt(0.93, GAIT.run, { scale: 1.12, hx: 280, ground: 492 });
     drawRunner(buildRunner(body, COLORS, 1.1), P);
     var spotEls = {};
     ZONES.forEach(function (z) {

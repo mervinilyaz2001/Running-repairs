@@ -2,7 +2,7 @@
 
 Concept website for **Running Repairs**: acupuncture and sports and injury massage with Steve Coughlan at 6 Summerfield Close, Blanchardstown, Dublin 15. The business has a Google profile (5.0, one review) but no website.
 
-**Idea:** a floodlit running track at night. In the hero a runner jogs on the spot under a floodlight while a scan line runs down the picture, and the common runner niggles (knee, shin, Achilles, hamstring, lower back) light up in turn. The rest of the page carries the theme: race bibs with safety pins, a repair ticket, kinesio-tape strips, track lanes and a finish line. Booking takes about thirty seconds and arrives with Steve as a WhatsApp or text message.
+**Idea:** a floodlit running track at night. In the hero a runner comes in limping on a sore knee under a floodlight, eases into a careful jog and builds back to a smooth, steady stride, while a scan line runs down the picture. Once he's running well, the common runner niggles (knee, shin, Achilles, hamstring, lower back) light up in turn. The rest of the page carries the theme: race bibs with safety pins, a repair ticket, kinesio-tape strips, track lanes and a finish line. Booking takes about thirty seconds and arrives with Steve as a WhatsApp or text message.
 
 The research behind it, with sources, is in [`docs/research.md`](docs/research.md). Questions for Steve and the launch checklist are in [`TODO.md`](TODO.md).
 
@@ -26,7 +26,7 @@ node tools/build-preview.js
 
 ## Page, top to bottom
 
-1. **Hero:** "Keep running. Leave the repairs to Steve." An animated runner on a floodlit track, with the five common niggles highlighted in turn. A race bib reads "Niggle that won't shift? Text Steve" with his number. Google rating and Acupuncture Council of Ireland membership underneath.
+1. **Hero:** "Keep running. Leave the repairs to Steve." An animated runner on a floodlit track: he starts out limping with the knee lit, works up from a careful jog to good running form over about thirteen seconds, then the five common niggles are highlighted in turn. A race bib reads "Niggle that won't shift? Text Steve" with his number. Google rating and Acupuncture Council of Ireland membership underneath.
 2. **Marquee** of treatments on a tilted orange band, like a finish banner.
 3. **Sound familiar?** Seven tick-boxes ("My knee aches on the stairs after a long run"…). Each one ticked is written onto a repair ticket, which gets a "Ready to book" stamp and books with those notes already filled in.
 4. **Treatments:** Acupuncture, Sports & Injury Massage, Electro-Acupuncture and Ear Acupuncture, from his directory listings. Prices and durations appear automatically once they're added to the config.
@@ -81,6 +81,6 @@ See [`TODO.md`](TODO.md). In short: confirm the details with Steve, set `preview
 ## Notes
 
 - Fonts (Archivo and Figtree) load from Google Fonts. The map is a Google Maps embed.
-- Reduced motion is respected: the runner stands still, the marquee stops and nothing slides in.
+- Reduced motion is respected: the runner is shown still, mid-stride, the marquee stops and nothing slides in.
 - Works without JavaScript as a readable page with tap-to-call links; the interactive parts need it.
 - Acupuncture and massage are presented as complementary therapies throughout, with GP red flags on every body-map area and no promises of cures.
