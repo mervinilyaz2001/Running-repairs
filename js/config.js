@@ -11,10 +11,14 @@
 window.SITE = {
   name: "Running Repairs",
 
-  /* Steve's full name is on his WhatClinic and Acupuncture Council of
-     Ireland listings. His one Google review calls him "Steve".          */
-  practitioner: "Steve Coughlan",
+  /* His business card says "Stephen Coughlan"; he goes by Steve (his
+     email, his Google review). The full name is used where it reads as a
+     title, "Steve" everywhere else. CONFIRM he's happy with both.       */
+  practitioner: "Stephen Coughlan",
   firstName: "Steve",
+
+  /* The line under the name on his business card */
+  tagline: "for Health, Sports, Pain Relief & Wellbeing",
 
   /* Concept preview: shows the "not live yet" bar, and the booking sheet
      shows the message it would send instead of opening WhatsApp / text.
@@ -31,10 +35,10 @@ window.SITE = {
   whatsapp: "353863166677",            // CONFIRM
   sms: true,                           // offer "send by text" in the booking sheet
 
-  /* Golden Pages lists stevecoughlan123@gmail.com and a Facebook page
-     (facebook.com/runningrepairs.ie). Neither is confirmed, so both stay
-     hidden. CONFIRM, then paste them in.                                  */
-  email: "",
+  /* The email is from his business card (December 2026). Golden Pages
+     also lists a Facebook page (facebook.com/runningrepairs.ie), which
+     isn't confirmed, so it stays hidden. CONFIRM, then paste it in.      */
+  email: "stevecoughlan123@icloud.com",
   facebook: "",
   instagram: "",
 
@@ -90,40 +94,66 @@ window.SITE = {
   ],
 
   /* ---- Treatments ---------------------------------------------------------------
-     From his directory listings: acupuncture, electro-acupuncture and
-     auricular (ear) acupuncture on WhatClinic; injury and sports massage on
-     LocallyIrish and in his WhatClinic review.
+     From his business card: "Acupuncture & Massage", then on the back,
+     "Other services include:" facial renewal acupuncture, Somatics
+     exercises, the Bowen technique and muscle activation (Be-Activated).
+     "card" is his own wording from the card, shown word for word.
+     Electro and ear acupuncture are from his WhatClinic listing.
+     group "main" = the two big cards; "other" = "Other services include".
      price and duration are hidden while empty. CONFIRM all of them.        */
   treatments: [
     {
       id: "acupuncture",
+      group: "main",
       name: "Acupuncture",
       tag: "Needles",
-      line: "Fine, sterile, single-use needles at chosen points, for pain, tightness and recovery.",
+      line: "Fine, sterile, single-use needles at chosen points, for pain, tension, recovery and general wellbeing.",
+      options: ["Electro-acupuncture", "Ear acupuncture"],
       duration: "",
       price: ""
     },
     {
       id: "massage",
-      name: "Sports & Injury Massage",
+      group: "main",
+      name: "Massage",
       tag: "Hands-on",
-      line: "Firm, focused work on calves, hamstrings, quads and backs, before a race, after one, or when something's tight or sore.",
+      line: "Sports and injury massage for tight, sore and overworked muscles, or a steadier session to ease tension and unwind.",
       duration: "",
       price: ""
     },
     {
-      id: "electro",
-      name: "Electro-Acupuncture",
-      tag: "Needles + pulse",
-      line: "Acupuncture with a gentle electrical pulse through the needles. A steady tingle, not a shock.",
+      id: "facial",
+      group: "other",
+      name: "Facial Renewal Acupuncture",
+      card: "for whole health and beauty",
+      line: "Very fine needles placed on the face and body, in a calm, unhurried session.",
       duration: "",
       price: ""
     },
     {
-      id: "ear",
-      name: "Ear Acupuncture",
-      tag: "Auricular",
-      line: "Tiny needles placed in the outer ear, often used to switch off and wind down.",
+      id: "somatics",
+      group: "other",
+      name: "Somatics Exercises",
+      card: "to regain free movement and de-stress",
+      line: "Slow, gentle movements Steve takes you through, simple enough to keep doing at home.",
+      duration: "",
+      price: ""
+    },
+    {
+      id: "bowen",
+      group: "other",
+      name: "Bowen Technique",
+      card: "to release body fascia",
+      line: "A light-touch, hands-on therapy: gentle rolling moves over muscle and soft tissue, with short pauses in between.",
+      duration: "",
+      price: ""
+    },
+    {
+      id: "activation",
+      group: "other",
+      name: "Muscle Activation",
+      card: "Be-Activated technique",
+      line: "A hands-on technique that aims to \u2018switch on\u2019 muscles that aren't firing as they should.",
       duration: "",
       price: ""
     }

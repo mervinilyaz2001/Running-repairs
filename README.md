@@ -1,8 +1,8 @@
 # Running Repairs website
 
-Concept website for **Running Repairs**: acupuncture and sports and injury massage with Steve Coughlan at 6 Summerfield Close, Blanchardstown, Dublin 15. The business has a Google profile (5.0, one review) but no website.
+Concept website for **Running Repairs**: acupuncture and massage *for health, sports, pain relief and wellbeing* with Stephen (Steve) Coughlan at 6 Summerfield Close, Blanchardstown, Dublin 15. The business has a Google profile (5.0, one review) but no website.
 
-**Idea:** a floodlit running track at night. In the hero a runner comes in limping on a sore knee under a floodlight, eases into a careful jog and builds back to a smooth, steady stride, while a scan line runs down the picture. Once he's running well, the common runner problem areas (knee, shin, Achilles, hamstring, lower back) light up in turn. The rest of the page carries the theme: race bibs with safety pins, a repair ticket, kinesio-tape strips, track lanes and a finish line. Booking takes about thirty seconds and arrives with Steve as a WhatsApp or text message.
+**Idea (second version, after Steve's feedback):** "running repairs" in the everyday sense, the small, regular fixes that keep you going, for body and mind, for runners and non-runners alike. The look is calm and warm: cream, sand, sage, deep forest green and a terracotta accent, with Fraunces serif headings. In the hero a simple figure stands bent over with a hand on a sore lower back, slowly straightens, stretches tall and settles into calm, easy breathing, while Health, Sports, Pain relief and Wellbeing light up in turn. A contact card styled after his business card says "Not sure what you need? Text Steve". Booking takes about thirty seconds and arrives with Steve as a WhatsApp or text message.
 
 The research behind it, with sources, is in [`docs/research.md`](docs/research.md). Questions for Steve and the launch checklist are in [`TODO.md`](TODO.md).
 
@@ -12,7 +12,7 @@ The research behind it, with sources, is in [`docs/research.md`](docs/research.m
 index.html               the page
 css/styles.css           all styles (no frameworks)
 js/config.js             THE ONLY FILE TO EDIT: contact details, treatments, days, reviews, switches
-js/main.js               runner animation, checklist, body map, race planner, booking sheet
+js/main.js               hero figure animation, checklist, body map, race planner, booking sheet
 assets/favicon.svg       logo mark
 assets/og-image.jpg      share image for WhatsApp, Facebook and so on
 tools/build-preview.js   bundles everything into one file: preview/running-repairs-preview.html
@@ -26,18 +26,19 @@ node tools/build-preview.js
 
 ## Page, top to bottom
 
-1. **Hero:** "Keep running. Leave the repairs to Steve." An animated runner on a floodlit track: he starts out limping with the knee lit, works up from a careful jog to good running form over about thirteen seconds, then the five common problem areas are highlighted in turn. A race bib reads "Sore, stiff or injured? Text Steve" with his number. Google rating and Acupuncture Council of Ireland membership underneath.
-2. **Marquee** of treatments on a tilted orange band, like a finish banner.
-3. **Sound familiar?** Seven tick-boxes ("My knee aches on the stairs after a long run"…). Each one ticked is written onto a repair ticket, which gets a "Ready to book" stamp and books with those notes already filled in.
-4. **Treatments:** Acupuncture, Sports & Injury Massage, Electro-Acupuncture and Ear Acupuncture, from his directory listings. Prices and durations appear automatically once they're added to the config.
-5. **Where does it hurt?** A body map of a runner with nine areas, from neck and shoulders down to heel and arch. Each shows what it often is, why runners get it, how Steve can help, what's worth trying first, and when to see a GP instead. "Book about this" carries the area into the booking.
-6. **Your first visit:** six steps on race bibs, from first text to back on the road.
-7. **Race planner:** pick a race date and distance (5k, 10k, half, marathon) and get a rough plan: when to get anything sore looked at, last deep massage, light flush-out, race day and a recovery session.
-8. **About Steve**, with his memberships and his Google review, word for word.
-9. **Google rating** with Leave a review and Read reviews.
-10. **FAQ:** does it hurt, single-use needles, what to wear, GP referral, massage or acupuncture, how many sessions, can I keep running, health insurance.
-11. **Find us:** address, hours ("By appointment" until confirmed), map and directions.
-12. **Book:** one card per treatment plus "Not sure yet", and call, WhatsApp and text links.
+1. **Hero:** "Running repairs for body and mind". The animated figure goes from stiff and sore to stretching and breathing easily over about thirteen seconds, then keeps a gentle loop of stretches while the four pillars (Health, Sports, Pain relief, Wellbeing) light up in turn. Google rating and Acupuncture Council of Ireland membership underneath.
+2. **Marquee** of his services and the four pillars, slow and calm.
+3. **Whole health:** "Not just for runners. Running repairs for everyone." What running repairs means, and a card for each pillar with the treatments that suit it.
+4. **Sound familiar?** Eight tick-boxes (stiff from the desk, stress, sleep, aches that hang around, an old injury, sport, moving more freely, looking and feeling refreshed). Each one ticked is written onto a repair ticket, which gets a "Ready to book" stamp and books with those notes already filled in.
+5. **Treatments:** Acupuncture (with electro and ear acupuncture as options) and Massage as the two main cards, then "Other services include:" Facial Renewal Acupuncture, Somatics Exercises, Bowen Technique and Muscle Activation, each with the wording from his business card. Prices and durations appear automatically once they're added to the config.
+6. **Where do you feel it?** A body map with eight areas, from head and jaw down to heel and foot. Each shows what it often is, what it's often linked to, how Steve can help, what's worth trying first, and when to see a GP instead. "Book about this" carries the area into the booking.
+7. **Your first visit:** six steps, from first text to feeling better.
+8. **For runners:** the race planner. Pick a race date and distance (5k, 10k, half, marathon) and get a rough plan: when to get anything sore looked at, last deep massage, light flush-out, race day and a recovery session.
+9. **About Steve**, with his memberships and his Google review, word for word.
+10. **Google rating** with Leave a review and Read reviews.
+11. **FAQ:** do I have to be a runner, does it hurt, single-use needles, facial renewal acupuncture, Somatics/Bowen/muscle activation, what to wear, GP referral, which treatment, how many sessions, health insurance.
+12. **Find us:** address, hours ("By appointment" until confirmed), phone, email, map and directions.
+13. **Book:** "Your next Running Repairs appointment" (the line on the back of his card), one card per treatment plus "Not sure yet", and call, WhatsApp, text and email links.
 
 A floating WhatsApp and Book button appears once you scroll past the hero.
 
@@ -48,12 +49,12 @@ Every "Book" button opens a three-step sheet: treatment, day and time of day, th
 ```
 Hi Steve, I'd like to book a session at Running Repairs.
 
-Treatment: Sports & Injury Massage
-Day: Sat 19 Dec
+Treatment: Bowen Technique
+Day: Tue 5 Jan
 Time: Evening
 Name: …
 Mobile: …
-About: Knee sore on stairs after long runs
+About: Stiff back, neck or shoulders (desk / driving)
 
 (Sent from the Running Repairs website)
 ```
@@ -68,7 +69,7 @@ Everything about the business is in `js/config.js`. Anything left empty is hidde
 - **Location:** street (with a switch to hide it), area, Eircode, map place ID, parking note
 - **Hours:** shown in Find us. Empty means "By appointment".
 - **Booking days:** which weekdays appear in the booking sheet, and how far ahead
-- **Treatments:** name, short tag, one-line description, duration and price
+- **Treatments:** name, group (`main` or `other`), his card's wording, one-line description, options, duration and price
 - **Memberships:** shown in the hero and in About
 - **Reviews:** copied word for word from Google
 
@@ -80,7 +81,8 @@ See [`TODO.md`](TODO.md). In short: confirm the details with Steve, set `preview
 
 ## Notes
 
-- Fonts (Archivo and Figtree) load from Google Fonts. The map is a Google Maps embed.
-- Reduced motion is respected: the runner is shown still, mid-stride, the marquee stops and nothing slides in.
+- Fonts (Fraunces and Figtree) load from Google Fonts. The map is a Google Maps embed.
+- Reduced motion is respected: the figure is shown still, standing tall, the marquee stops and nothing slides in.
+- The logo mark keeps its shape from the first version, recoloured terracotta to suit the calmer palette.
 - Works without JavaScript as a readable page with tap-to-call links; the interactive parts need it.
-- Acupuncture and massage are presented as complementary therapies throughout, with GP red flags on every body-map area and no promises of cures.
+- All the therapies are presented as complementary therapies throughout, with GP red flags on every body-map area and no promises of cures.
